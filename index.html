@@ -154,6 +154,82 @@
   .btn-solid:hover{ background: var(--stamp-red); border-color:var(--stamp-red); transform: translateY(-1px);}
   .btn-line:hover{ background: var(--ink); color:var(--paper); transform: translateY(-1px);}
 
+  /* ---------- CONTRIBUTION BAR ---------- */
+  .contrib-bar{
+    margin-top:24px;
+    padding:14px 18px;
+    background: var(--card);
+    border:1px dashed var(--rule-strong);
+    display:flex; align-items:center; justify-content:space-between; gap:16px; flex-wrap:wrap;
+    opacity:0; animation: fade-up .6s ease .9s forwards;
+  }
+  .contrib-copy{
+    display:flex; align-items:center; gap:10px; flex-wrap:wrap;
+    font-size:14px; color:#243029;
+  }
+  .contrib-pill{
+    display:inline-flex; align-items:center; gap:6px;
+    font-family:'IBM Plex Mono', monospace; font-size:11px; letter-spacing:0.08em; text-transform:uppercase;
+    color:var(--verified); background:var(--verified-dim); border:1px solid var(--verified);
+    padding:2px 8px;
+  }
+  .contrib-pill .dot{
+    width:6px; height:6px; border-radius:50%; background:var(--verified);
+    animation: blink 1.6s infinite;
+  }
+  .contrib-copy strong{ color:var(--ink); font-weight:600; }
+  .contrib-copy .tech{
+    font-family:'IBM Plex Mono', monospace; font-size:12px; color:var(--graphite);
+  }
+
+  .contrib-btn{
+    position:relative;
+    display:inline-flex; align-items:center; gap:10px;
+    font-family:'IBM Plex Mono', monospace; font-size:12px; letter-spacing:0.05em; text-transform:uppercase;
+    text-decoration:none;
+    color:var(--ink);
+    background:var(--paper);
+    border:1.5px solid var(--ink);
+    padding:10px 16px;
+    box-shadow: 3px 3px 0 var(--ink);
+    transition: transform .12s ease, box-shadow .12s ease, background .15s ease, color .15s ease, border-color .15s ease;
+    white-space:nowrap;
+  }
+  .contrib-btn svg{
+    width:15px; height:15px; flex-shrink:0;
+    transition: transform .2s cubic-bezier(.3,1.5,.5,1);
+  }
+  .contrib-btn .tag-swap{
+    font-size:10.5px; letter-spacing:0.06em;
+    padding:2px 6px;
+    border:1px solid currentColor;
+    opacity:.85;
+  }
+  .contrib-btn .label-stack{
+    display:inline-grid;
+    align-items:center;
+  }
+  .contrib-btn .label-default,
+  .contrib-btn .label-hover{
+    grid-area: 1 / 1;
+    transition: opacity .15s ease, transform .15s ease;
+  }
+  .contrib-btn .label-hover{ opacity:0; transform: translateY(4px); }
+  .contrib-btn:hover{
+    background: var(--verified);
+    border-color: var(--ink);
+    color: var(--paper);
+    transform: translate(2px, 2px);
+    box-shadow: 1px 1px 0 var(--ink);
+  }
+  .contrib-btn:hover svg{ transform: rotate(-12deg) scale(1.1); }
+  .contrib-btn:hover .label-default{ opacity:0; transform: translateY(-4px); }
+  .contrib-btn:hover .label-hover{ opacity:1; transform: translateY(0); }
+  .contrib-btn:active{
+    transform: translate(3px, 3px);
+    box-shadow: 0 0 0 var(--ink);
+  }
+
   /* ---------- SECTION SHELL ---------- */
   section{ padding: 70px 0; border-top:1px solid var(--rule-strong); }
   .sec-head{ display:flex; align-items:baseline; gap:16px; margin-bottom:40px; flex-wrap:wrap;}
@@ -303,6 +379,7 @@
 
   @media (prefers-reduced-motion: reduce){
     *{ animation:none !important; transition:none !important; }
+    .contrib-bar{ opacity:1; }
   }
 </style>
 </head>
@@ -335,6 +412,26 @@
       <a class="btn btn-line" href="mailto:kaushal.jambhle@gmail.com">Email me</a>
       <a class="btn btn-line" href="https://github.com/KaushalWalker" target="_blank" rel="noopener">GitHub ↗</a>
       <a class="btn btn-line" href="Kaushal_Jambhale_AIML_Resume_v2.pdf" download>Download résumé ↓</a>
+    </div>
+
+    <div class="contrib-bar">
+      <div class="contrib-copy">
+        <span class="contrib-pill"><span class="dot"></span>Open Lab</span>
+        <span>Building <strong>PocketGPT</strong> — privacy-first offline AI companion <span class="tech">(Ollama · Whisper · Piper)</span>.</span>
+      </div>
+      <a class="contrib-btn" href="https://github.com/KaushalWalker/PocketGPT-offline-agent" target="_blank" rel="noopener" aria-label="Contribute to PocketGPT offline agent on GitHub">
+        <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="4.5" cy="3.5" r="1.75"/>
+          <circle cx="4.5" cy="12.5" r="1.75"/>
+          <circle cx="11.5" cy="5.5" r="1.75"/>
+          <path d="M4.5 5.25v5.5M11.5 7.25v1.25a2.5 2.5 0 0 1-2.5 2.5H6.25"/>
+        </svg>
+        <span class="label-stack">
+          <span class="label-default">Contribute to PocketGPT</span>
+          <span class="label-hover" aria-hidden="true">Fork &amp; Open a PR</span>
+        </span>
+        <span class="tag-swap">↗</span>
+      </a>
     </div>
   </section>
 
